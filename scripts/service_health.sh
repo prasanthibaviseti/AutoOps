@@ -6,7 +6,8 @@
 LOG_DIR="/var/log/autoops"
 LOG_FILE="$LOG_DIR/health.log"
 
-sudo mkdir -p "$LOG_DIR"
+# Create log directory if it does not exist
+mkdir -p "$LOG_DIR"
 
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
 
@@ -19,4 +20,5 @@ else
 fi
 
 echo "$MESSAGE"
-echo "$MESSAGE" | sudo tee -a "$LOG_FILE" > /dev/null
+echo "$MESSAGE" >> "$LOG_FILE"
+

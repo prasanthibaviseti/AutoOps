@@ -9,7 +9,7 @@ THRESHOLD_WARNING=80
 THRESHOLD_CRITICAL=90
 
 # Create log directory if it does not exist
-sudo mkdir -p "$LOG_DIR"
+mkdir -p "$LOG_DIR"
 
 # Get root filesystem disk usage
 DISK_USAGE=$(df -P / | awk 'NR==2 {gsub("%","",$5); print $5}')
@@ -27,4 +27,5 @@ fi
 MESSAGE="$TIMESTAMP | $STATUS | Disk usage: ${DISK_USAGE}%"
 
 echo "$MESSAGE"
-echo "$MESSAGE" | sudo tee -a "$LOG_FILE" > /dev/null
+echo "$MESSAGE" >> "$LOG_FILE"
+
