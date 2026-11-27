@@ -1,0 +1,6 @@
+# Runtime logs
+cron.log
+*.log
+
+# Temporary files
+*.tmp
